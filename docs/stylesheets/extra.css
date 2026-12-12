@@ -1,0 +1,385 @@
+
+/* Шрифт для блоков кода */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+
+/* ==========================================================================
+   ЧАСТЬ 1. ПОДВАЛ (footer)
+   Оформление подвала сайта RAF DOCS.
+   ========================================================================== */
+
+/* Тёмный подвал: фон и цвет текста для всего блока подвала */
+.md-footer,
+.md-footer-meta {
+  background-color: #090b10;
+  color: #c9ced9;
+}
+
+/* Внутренний контейнер: одна строка, выравнивание по центру */
+.md-footer-meta__inner {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  min-height: 3rem;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Блок copyright растягиваем на всю ширину */
+.md-copyright {
+  flex: 1;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: 0.75rem;
+  color: inherit;
+}
+
+/* Скрываем стандартный блок социальных сетей */
+.md-social {
+  display: none;
+}
+
+/* Собственный подвал: слева бренд, справа ссылки */
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  width: 100%;
+}
+
+/* Общие настройки SVG-иконок */
+.site-footer svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Левая часть: логотип, название, год, Telegram */
+.site-footer__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Название бренда и год */
+.site-footer__left strong {
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+
+.site-footer__year {
+  opacity: 0.6;
+}
+
+/* Квадратная плашка логотипа */
+.site-footer__logo {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 0.45rem;
+  background: var(--md-accent-fg-color, #4a6cf7);
+  color: #fff;
+}
+
+/* Иконка внутри логотипа */
+.site-footer__logo svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Круглая кнопка Telegram */
+.site-footer__tg {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-left: 0.4rem;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  transition: background 0.15s, color 0.15s;
+}
+
+.site-footer__tg svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* Подсветка Telegram при наведении */
+.site-footer__tg:hover,
+.site-footer__tg:focus-visible {
+  background: #2aabee;
+  color: #fff;
+}
+
+/* Правая часть: ссылки на документы */
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+
+/* Каждая ссылка — компактная кнопка */
+.site-footer__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+/* Подсветка ссылок при наведении */
+.site-footer__links a:hover,
+.site-footer__links a:focus-visible {
+  color: #fff;
+  border-color: currentColor;
+}
+
+/* Мобильная версия подвала */
+@media (max-width: 760px) {
+  .md-footer-meta__inner {
+    padding: 0.6rem 0.2rem;
+  }
+
+  .site-footer__links {
+    justify-content: flex-start;
+    margin-left: 0;
+  }
+}
+
+
+/* ==========================================================================
+   ЧАСТЬ 2. БЛОКИ КОДА В СТИЛЕ macOS
+   Компактные окна с тремя индикаторами.
+   Светлая и тёмная цветовые схемы.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   2.1. ПЕРЕМЕННЫЕ СВЕТЛОЙ ТЕМЫ
+   -------------------------------------------------------------------------- */
+
+:root {
+  --mac-code-bg: #fbfcff;
+  --mac-code-header: #eef0f5;
+  --mac-code-border: rgba(30, 40, 60, 0.12);
+  --mac-code-title: rgba(35, 45, 65, 0.65);
+  --mac-code-shadow: 0 4px 14px rgba(20, 30, 50, 0.06);
+
+  /* Размер шрифта кода */
+  --mac-code-size: 0.68rem;
+
+  /* Межстрочный интервал */
+  --mac-code-line: 1.35;
+
+  /* Ширина всплывающих аннотаций */
+  --md-tooltip-width: 26rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   2.2. ПЕРЕМЕННЫЕ ТЁМНОЙ ТЕМЫ
+   Графитовый фон с холодным синим оттенком.
+   -------------------------------------------------------------------------- */
+
+[data-md-color-scheme="slate"] {
+  --mac-code-bg: #171c26;
+  --mac-code-header: #222b3a;
+  --mac-code-border: rgba(148, 170, 205, 0.16);
+  --mac-code-title: #a7b7d0;
+  --mac-code-shadow: 0 5px 18px rgba(0, 0, 0, 0.28);
+}
+
+
+/* --------------------------------------------------------------------------
+   2.3. ОСНОВНОЕ ОКНО КОДА
+   Скругления, тонкая рамка, мягкая тень.
+   overflow: visible сохраняет возможность отображения аннотаций.
+   -------------------------------------------------------------------------- */
+
+.md-typeset .highlight {
+  position: relative;
+  margin: 0.8em 0;
+  border: 1px solid var(--mac-code-border);
+  border-radius: 9px;
+  background: var(--mac-code-bg);
+  box-shadow: var(--mac-code-shadow);
+
+  /* Не обрезаем всплывающие пояснения */
+  overflow: visible;
+}
+
+
+/* --------------------------------------------------------------------------
+   2.4. ШАПКА macOS
+   Три цветных индикатора: закрыть, свернуть, развернуть.
+   -------------------------------------------------------------------------- */
+
+.md-typeset .highlight::before {
+  content: "";
+  display: block;
+  height: 1.15rem;
+
+  background-color: var(--mac-code-header);
+
+  background-image:
+    radial-gradient(circle at 13px 50%, #ff5f57 4px, transparent 4.5px),
+    radial-gradient(circle at 28px 50%, #febc2e 4px, transparent 4.5px),
+    radial-gradient(circle at 43px 50%, #28c840 4px, transparent 4.5px);
+
+  background-repeat: no-repeat;
+  border-bottom: 1px solid var(--mac-code-border);
+  border-radius: 8px 8px 0 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   2.5. НАЗВАНИЕ ФАЙЛА
+   Пример: ```python title="config.py"
+   -------------------------------------------------------------------------- */
+
+.md-typeset .highlight .filename {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 1.15rem;
+  padding: 0 4.5rem;
+  margin: 0;
+
+  border: 0;
+  background: transparent;
+
+  color: var(--mac-code-title);
+  font-size: 0.62rem;
+  line-height: 1.15rem;
+
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  pointer-events: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   2.6. ОБЛАСТЬ КОДА
+   Компактный шрифт, автоматический перенос строк.
+   Без горизонтальной и вертикальной прокрутки.
+   -------------------------------------------------------------------------- */
+
+/* Основная область кода */
+.md-typeset .highlight pre {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+
+  /* Не обрезаем аннотации */
+  overflow: visible;
+  scrollbar-width: none;
+}
+
+/* Оформление текста кода */
+.md-typeset .highlight pre > code {
+  display: block;
+
+  padding: 0.35rem 0.7rem;
+
+  font-family: "JetBrains Mono", monospace;
+  font-size: var(--mac-code-size);
+  line-height: var(--mac-code-line);
+  font-variant-ligatures: none;
+
+  /* Перенос длинных строк */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  background: transparent;
+  border-radius: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   2.7. КНОПКА КОПИРОВАНИЯ
+   Размещаем в правой части шапки.
+   -------------------------------------------------------------------------- */
+
+.md-typeset .highlight .md-code__nav {
+  top: 0.1rem;
+  right: 0.35rem;
+  background: transparent;
+}
+
+.md-typeset .highlight .md-code__button {
+  width: 1rem;
+  height: 1rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   2.8. НУМЕРАЦИЯ СТРОК
+   Шрифт JetBrains Mono, компактный размер.
+   -------------------------------------------------------------------------- */
+
+.md-typeset .highlight .linenos,
+.md-typeset .highlight .linenodiv {
+  font-family: "JetBrains Mono", monospace;
+  font-size: var(--mac-code-size);
+  line-height: var(--mac-code-line);
+  opacity: 0.55;
+}
+
+
+/* --------------------------------------------------------------------------
+   2.9. ИНЛАЙН-КОД
+   Пример: `config.json`
+   -------------------------------------------------------------------------- */
+
+.md-typeset :not(pre) > code {
+  font-size: 0.78em;
+  border-radius: 4px;
+}
+
+
+/* --------------------------------------------------------------------------
+   2.10. МОБИЛЬНАЯ ВЕРСИЯ
+   Компактное отображение на небольших экранах.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 760px) {
+
+  .md-typeset .highlight {
+    border-radius: 7px;
+    margin: 0.7em 0;
+  }
+
+  .md-typeset .highlight pre > code {
+    padding: 0.3rem 0.55rem;
+    font-size: 0.65rem;
+    line-height: 1.3;
+  }
+
+  .md-typeset .highlight .filename {
+    font-size: 0.6rem;
+  }
+
+}

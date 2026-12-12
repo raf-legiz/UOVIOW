@@ -1,0 +1,181 @@
+[project]
+site_url = "https://uoviow.cc/"
+site_name = "uoviow Documentation"
+# site_description = "Your project description"
+# site_author = "uoviow"
+
+# copyright = "Copyright &copy; 2026 uoviow"
+copyright = """
+<div class="site-footer">
+  <div class="site-footer__left">
+    <span class="site-footer__logo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+    </span>
+    <strong>UOVIOW</strong>
+    <span class="site-footer__year">© 2026</span>
+    <a class="site-footer__tg" href="https://t.me/ваш_ник" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+    </a>
+  </div>
+
+  <nav class="site-footer__links" aria-label="Документы">
+    <a href="/rules/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      Правила
+    </a>
+    <a href="/terms/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+      Соглашение
+    </a>
+    <a href="/privacy/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Конфиденциальность
+    </a>
+  </nav>
+</div>
+"""
+
+# repo_url = "https://github.com/user/repo"
+# repo_name = "user/repo"
+# edit_uri = "edit/main/docs/"
+
+
+
+nav = [
+  { "Главная" = "index.md" },
+  { "VPS" = [
+      { "Подключение" = "VPS/1. Подключение.md" },
+      { "SSH подключение" = "VPS/2. SSH подключение.md" },
+      { "Защищаем соединение" = "VPS/3. Защищаем соединение по SSH.md" },
+      { "Google 2FA для SSH" = "VPS/6. Google 2FA для SSH.md" },
+      { "Fail2ban.md" = "VPS/7. Fail2ban.md" },
+      { "UFW" = "VPS/8. UFW.md" },
+      { "Проверка обновлений" = "VPS/Проверка обновлений.md" },
+  ] },
+]
+
+
+
+
+
+
+extra_css = [
+    "stylesheets/extra.css",
+    
+]
+
+extra_javascript = [
+    "javascripts/extra.js",
+    
+]
+
+
+[project.theme]
+# variant = "classic"
+# custom_dir = "overrides"
+favicon = "assets/logo.svg"
+language = "ru"
+features = [
+  "announce.dismiss",
+  # "content.action.edit",
+  # "content.action.view",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.footnote.tooltips",
+  "content.tabs.link",
+  "content.tooltips",
+  # "header.autohide",
+  # "navigation.expand",
+  "navigation.footer",
+  "navigation.indexes",
+  # "navigation.instant",  --- 
+  "navigation.instant.prefetch",
+  # "navigation.instant.progress",
+  "navigation.path",
+  # "navigation.prune",
+  # "navigation.sections", ---
+  # "navigation.tabs",
+  # "navigation.tabs.sticky",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  # "toc.follow",
+  # "toc.integrate",
+]
+
+logo = "assets/logo.svg"
+
+# [project.theme.icon]
+# logo = "lucide/smile"
+
+# [project.theme.font]
+# text = "Inter"
+# code = "Jetbrains Mono"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+# [[project.extra.social]]
+# icon = "fontawesome/brands/github"
+# link = "https://github.com/user/repo"
+
+# [[project.extra.social]]
+# icon = "fontawesome/brands/mastodon"
+# link = "https://fosstodon.org/@user"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/telegram"
+link = "https://t.me/@Spideruzwolf"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.arithmatex.generic = true
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+# pymdownx.snippets.base_path = "includes"
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}
+
+
+
+### В нижней части страницы отображается уведомление « Создано с помощью Zensical» , указывающее на способ создания сайта. 
+#### Данное уведомление, убрал с помошью следующего кода.
+[project.extra]
+generator = false
