@@ -51,6 +51,7 @@ nav = [
       { "Google 2FA для SSH" = "VPS/6. Google 2FA для SSH.md" },
       { "Fail2ban.md" = "VPS/7. Fail2ban.md" },
       { "UFW" = "VPS/8. UFW.md" },
+      { "termix-port-knocking" = "9. termix-port-knocking.md" },
       { "Проверка обновлений" = "VPS/Проверка обновлений.md" },
   ] },
 ]
